@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Product } from '@prisma/client'
+import { Product } from '@/lib/products'
 import { useCartStore } from '@/store/cartStore'
 
 
