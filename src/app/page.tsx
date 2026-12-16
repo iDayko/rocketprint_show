@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ROBOTIC_ARM_PRODUCT } from "@/lib/products";
+import { PRODUCTS, ROBOTIC_ARM_PRODUCT } from "@/lib/products";
 
 export default function Home() {
   const product = ROBOTIC_ARM_PRODUCT;
@@ -105,15 +105,26 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Bottom Catalog Button for vitrine representation */}
-          <div className="flex justify-center mt-12">
-            <Link
-              href={`/products/${product.slug}`}
-              className="bg-slate-900/60 backdrop-blur-md border border-card-border hover:border-orange-500/50 hover:bg-orange-500/10 text-foreground/80 hover:text-white font-black uppercase tracking-wider py-4 px-8 rounded-2xl transition-all text-sm flex items-center gap-2 shadow-lg"
-            >
-              <span>Ouvrir le Catalogue Complet</span>
-              <span className="text-xl">&rarr;</span>
-            </Link>
+          <div className="mt-14">
+            <div className="mb-6 flex items-center justify-between">
+              <h2 className="text-2xl font-black">Les kits disponibles</h2>
+              <Link href="/catalogue" className="text-sm font-black text-orange-400">Voir le catalogue →</Link>
+            </div>
+            <div className="grid gap-5 lg:grid-cols-3">
+              {PRODUCTS.map((kit) => (
+                <Link key={kit.id} href={`/products/${kit.slug}`} className="product-card p-5">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-card-border bg-slate-950">
+                    <Image src={kit.imageUrl} alt={kit.name} fill className="object-cover" />
+                  </div>
+                  <h3 className="mt-5 text-xl font-black">{kit.name}</h3>
+                  <p className="mt-2 line-clamp-2 text-sm text-foreground/55">{kit.description}</p>
+                  <div className="mt-5 flex items-center justify-between border-t border-card-border pt-4">
+                    <span className="text-xl font-black">{kit.price.toFixed(2)} €</span>
+                    <span className="catalog-arrow">↗</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

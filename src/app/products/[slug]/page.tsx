@@ -1,23 +1,21 @@
 import { notFound } from "next/navigation";
 import AddToCartButton from "@/components/AddToCartButton";
 import ProductModelViewer from "@/components/ProductModelViewer";
-import { ROBOTIC_ARM_PRODUCT } from "@/lib/products";
+import { getProductBySlug, PRODUCTS } from "@/lib/products";
 
 // Add generateStaticParams for static export compatibility
 export function generateStaticParams() {
-    return [
-        { slug: "bras-robotique" }
-    ];
+    return PRODUCTS.map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     
-    if (slug !== ROBOTIC_ARM_PRODUCT.slug) {
+    const product = getProductBySlug(slug);
+
+    if (!product) {
         return { title: 'Produit non trouvé' };
     }
-
-    const product = ROBOTIC_ARM_PRODUCT;
 
     return {
         title: `${product.name} | RocketPrint`,
@@ -28,11 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ProductDetailsPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
 
-    if (slug !== ROBOTIC_ARM_PRODUCT.slug) {
+    const product = getProductBySlug(slug);
+
+    if (!product) {
         notFound();
     }
-
-    const product = ROBOTIC_ARM_PRODUCT;
 
     return (
         <div className="bg-transparent min-h-[80vh] relative overflow-hidden">

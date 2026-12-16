@@ -27,7 +27,7 @@ export default function Header() {
                         priority
                     />
                 </Link>
-                <nav className="flex space-x-6 items-center font-bold text-xs uppercase tracking-widest">
+                <nav className="hidden md:flex space-x-2 items-center font-bold text-[11px] uppercase tracking-wider">
                     <Link 
                         href="/" 
                         onMouseEnter={() => playSound('hover')} 
@@ -42,18 +42,17 @@ export default function Header() {
                         )}
                     </Link>
                     <Link 
-                        href="/products/bras-robotique" 
+                        href="/catalogue" 
                         onMouseEnter={() => playSound('hover')} 
                         onClick={() => playSound('click')} 
-                        className={`flex items-center px-4 h-8 rounded-full border border-card-border bg-surface-accent text-foreground/80 dark:text-foreground/70 hover:text-brand hover:bg-accent-blue/10 transition-all relative ${pathname === '/products/bras-robotique' ? 'border-orange-500/50' : ''}`}
+                        className={`nav-link ${pathname === '/catalogue' || pathname.startsWith('/products') ? 'nav-link-active' : ''}`}
                     >
-                        Le Bras Robotique
-                        {pathname === '/products/bras-robotique' && (
-                            <div className="absolute -bottom-1.5 inset-x-0 flex justify-center">
-                                <div className="w-4 h-0.5 bg-orange-500 rounded-full shadow-[0_0_8px_rgba(249,115,22,0.8)]" />
-                            </div>
-                        )}
+                        Catalogue
                     </Link>
+                    <Link href="/academie" className={`nav-link ${pathname === '/academie' ? 'nav-link-active' : ''}`}>Académie</Link>
+                    <Link href="/sav" className={`nav-link ${pathname === '/sav' ? 'nav-link-active' : ''}`}>SAV</Link>
+                    <Link href="/profil" className={`nav-link ${pathname === '/profil' ? 'nav-link-active' : ''}`}>Profil</Link>
+                    <Link href="/admin" className={`nav-link ${pathname === '/admin' ? 'nav-link-active' : ''}`}>Admin</Link>
 
                     <ThemeToggle />
                 </nav>
