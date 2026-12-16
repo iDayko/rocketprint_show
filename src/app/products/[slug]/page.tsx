@@ -1,32 +1,24 @@
+"use client";
+
+import { use, useEffect, useState } from "react";
 import { notFound } from "next/navigation";
 import AddToCartButton from "@/components/AddToCartButton";
 import ProductModelViewer from "@/components/ProductModelViewer";
-import { getProductBySlug, PRODUCTS } from "@/lib/products";
+import { getProductBySlug, Product } from "@/lib/products";
 
-// Add generateStaticParams for static export compatibility
-export function generateStaticParams() {
-    return PRODUCTS.map((product) => ({ slug: product.slug }));
-}
+export default function ProductDetailsPage({ params }: { params: Promise<{ slug: string }> }) {
+    const { slug } = use(params);
+    const baseProduct = getProductBySlug(slug);
+    const [product, setProduct] = useState<Product | undefined>(baseProduct);
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-    const { slug } = await params;
-    
-    const product = getProductBySlug(slug);
-
-    if (!product) {
-        return { title: 'Produit non trouvé' };
-    }
-
-    return {
-        title: `${product.name} | RocketPrint`,
-        description: product.description,
-    };
-}
-
-export default async function ProductDetailsPage({ params }: { params: Promise<{ slug: string }> }) {
-    const { slug } = await params;
-
-    const product = getProductBySlug(slug);
+    useEffect(() => {
+        if (!baseProduct) return;
+        const raw = localStorage.getItem("rocketprint-admin-products");
+        if (!raw) return;
+        const edited = JSON.parse(raw) as Array<Product & { id: string }>;
+        const override = edited.find((item) => item.id === baseProduct.id);
+        if (override) setProduct({ ...baseProduct, ...override });
+    }, [baseProduct]);
 
     if (!product) {
         notFound();

@@ -12,10 +12,18 @@ export default function CataloguePage() {
     const raw = localStorage.getItem("rocketprint-admin-products");
     if (!raw) return;
 
-    const edited = JSON.parse(raw) as Array<{ id: string; name: string; slug: string; price: number; stock: number }>;
+    const edited = JSON.parse(raw) as Array<{ id: string; name: string; slug: string; price: number; stock: number; imageUrl: string; modelUrl: string; components: typeof PRODUCTS[number]["components"] }>;
     setProducts(PRODUCTS.map((product) => {
       const override = edited.find((item) => item.id === product.id);
-      return override ? { ...product, name: override.name, price: override.price, stock: override.stock } : product;
+      return override ? {
+        ...product,
+        name: override.name,
+        price: override.price,
+        stock: override.stock,
+        imageUrl: override.imageUrl,
+        modelUrl: override.modelUrl,
+        components: override.components,
+      } : product;
     }).filter((product) => edited.some((item) => item.id === product.id)));
   }, []);
 

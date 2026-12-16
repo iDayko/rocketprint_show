@@ -7,12 +7,12 @@ async function main() {
   console.log('Seeding database...')
 
   // Create admin user
-  const adminPassword = await bcrypt.hash('admin123', 10)
+  const adminPassword = await bcrypt.hash('Admin123!', 10)
   const admin = await prisma.user.upsert({
-    where: { email: 'admin@example.com' },
-    update: {},
+    where: { email: 'admin@rocketprint.fr' },
+    update: { password: adminPassword, name: 'Administrateur Test', role: 'ADMIN' },
     create: {
-      email: 'admin@example.com',
+      email: 'admin@rocketprint.fr',
       password: adminPassword,
       name: 'Admin',
       role: 'ADMIN',
@@ -20,6 +20,20 @@ async function main() {
   })
 
   console.log(`Created admin user: ${admin.email}`)
+
+  const clientPassword = await bcrypt.hash('Client123!', 10)
+  const client = await prisma.user.upsert({
+    where: { email: 'client@rocketprint.fr' },
+    update: { password: clientPassword, name: 'Client Test', role: 'USER' },
+    create: {
+      email: 'client@rocketprint.fr',
+      password: clientPassword,
+      name: 'Client Test',
+      role: 'USER',
+    },
+  })
+
+  console.log(`Created client user: ${client.email}`)
 
   // Create products
   const products = [

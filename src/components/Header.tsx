@@ -3,12 +3,18 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import ThemeToggle from './ThemeToggle'
 import { playSound } from '@/lib/sounds'
 
 export default function Header() {
     const pathname = usePathname()
+    const [role, setRole] = useState<string | null>(null)
 
+    useEffect(() => {
+        const raw = localStorage.getItem('rocketprint-session')
+        setRole(raw ? JSON.parse(raw).role : null)
+    }, [pathname])
     return (
         <header className="bg-background/80 backdrop-blur-md text-foreground sticky top-0 z-50 border-b border-card-border shadow-lg shadow-card-shadow">
             <div className="container mx-auto px-4 flex justify-between items-center h-20">
@@ -53,7 +59,7 @@ export default function Header() {
                     <Link href="/sav" className={`nav-link ${pathname === '/sav' ? 'nav-link-active' : ''}`}>SAV</Link>
                     <Link href="/profil" className={`nav-link ${pathname === '/profil' ? 'nav-link-active' : ''}`}>Profil</Link>
                     <Link href="/login" className={`nav-link ${pathname === '/login' || pathname === '/register' ? 'nav-link-active' : ''}`}>Connexion</Link>
-                    <Link href="/admin" className={`nav-link ${pathname === '/admin' ? 'nav-link-active' : ''}`}>Admin</Link>
+                    {role === 'ADMIN' && <Link href="/admin" className={`nav-link ${pathname === '/admin' ? 'nav-link-active' : ''}`}>Admin</Link>}
 
                     <ThemeToggle />
                 </nav>
