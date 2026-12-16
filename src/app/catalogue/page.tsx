@@ -1,8 +1,24 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { PRODUCTS } from "@/lib/products";
+import { PRODUCTS, Product } from "@/lib/products";
 
 export default function CataloguePage() {
+  const [products, setProducts] = useState<Product[]>(PRODUCTS);
+
+  useEffect(() => {
+    const raw = localStorage.getItem("rocketprint-admin-products");
+    if (!raw) return;
+
+    const edited = JSON.parse(raw) as Array<{ id: string; name: string; slug: string; price: number; stock: number }>;
+    setProducts(PRODUCTS.map((product) => {
+      const override = edited.find((item) => item.id === product.id);
+      return override ? { ...product, name: override.name, price: override.price, stock: override.stock } : product;
+    }).filter((product) => edited.some((item) => item.id === product.id)));
+  }, []);
+
   return (
     <div className="container mx-auto px-4 py-14 md:py-20">
       <div className="mb-12 max-w-3xl">

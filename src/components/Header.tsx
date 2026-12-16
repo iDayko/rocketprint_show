@@ -52,6 +52,7 @@ export default function Header() {
                     <Link href="/academie" className={`nav-link ${pathname === '/academie' ? 'nav-link-active' : ''}`}>Académie</Link>
                     <Link href="/sav" className={`nav-link ${pathname === '/sav' ? 'nav-link-active' : ''}`}>SAV</Link>
                     <Link href="/profil" className={`nav-link ${pathname === '/profil' ? 'nav-link-active' : ''}`}>Profil</Link>
+                    <Link href="/login" className={`nav-link ${pathname === '/login' || pathname === '/register' ? 'nav-link-active' : ''}`}>Connexion</Link>
                     <Link href="/admin" className={`nav-link ${pathname === '/admin' ? 'nav-link-active' : ''}`}>Admin</Link>
 
                     <ThemeToggle />
