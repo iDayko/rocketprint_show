@@ -1,3 +1,7 @@
+// Permet d'utiliser l'opacité (ex : text-foreground/70) avec les variables CSS
+const themeColor = (name) =>
+    `color-mix(in srgb, var(${name}) calc(<alpha-value> * 100%), transparent)`;
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
     content: [
@@ -9,23 +13,23 @@ module.exports = {
     theme: {
         extend: {
             colors: {
-                background: "var(--background)",
-                foreground: "var(--foreground)",
+                background: themeColor("--background"),
+                foreground: themeColor("--foreground"),
                 brand: {
                     DEFAULT: "#ff7800",
                     hover: "#ffaa00",
                 },
                 accent: {
-                    blue: "var(--accent-blue)",
-                    light: "var(--accent-light)",
+                    blue: themeColor("--accent-blue"),
+                    light: themeColor("--accent-light"),
                 },
                 card: {
-                    bg: "var(--card-bg)",
-                    border: "var(--card-border)",
-                    shadow: "var(--card-shadow)",
+                    bg: themeColor("--card-bg"),
+                    border: themeColor("--card-border"),
+                    shadow: themeColor("--card-shadow"),
                 },
                 surface: {
-                    accent: "var(--surface-accent)",
+                    accent: themeColor("--surface-accent"),
                 }
             },
             backgroundImage: {

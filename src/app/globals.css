@@ -71,7 +71,8 @@
 
 @layer components {
   .nav-link {
-    @apply flex h-9 items-center rounded-full border border-card-border bg-surface-accent px-3 text-foreground/70 transition hover:border-orange-500/40 hover:text-orange-400;
+    @apply flex h-9 items-center rounded-full border border-card-border bg-surface-accent px-3 transition hover:border-orange-500/40 hover:text-orange-400;
+    color: color-mix(in srgb, var(--foreground) 70%, transparent);
   }
   .nav-link-active { @apply border-orange-500/50 text-orange-400; }
   .section-kicker {
